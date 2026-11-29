@@ -14,8 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: JUCE klonen
-        run: git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
+      - name: JUCE klonen (CMakeLists.txt sucht es unter SummitTLA100A/JUCE)
+        run: git clone --depth 1 https://github.com/juce-framework/JUCE.git SummitTLA100A/JUCE
 
       - name: CMake konfigurieren
         working-directory: SummitTLA100A
