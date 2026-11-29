@@ -1,0 +1,9 @@
+# Windows-Repo: CRLF-Zeilenenden fuer Textdateien
+* text=auto eol=crlf
+
+# Binaerdateien unbehandelt lassen
+*.png binary
+*.jpg binary
+*.ico binary
+*.wav binary
+*.pdf binary

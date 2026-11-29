@@ -1,0 +1,33 @@
+name: Build VST (Windows)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JUCE klonen
+        run: git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: CMake konfigurieren
+        working-directory: SummitTLA100A
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Bauen
+        working-directory: SummitTLA100A
+        run: cmake --build build --config Release --parallel
+
+      - name: Artefakte hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: SummitTLA100A-VST3-Windows
+          path: SummitTLA100A/build/SummitTLA100A_artefacts/Release/**
+          retention-days: 30

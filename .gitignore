@@ -1,0 +1,37 @@
+# Build-Artefakte
+build/
+out/
+cmake-build-*/
+*.sln
+*.vcxproj*
+*.ncb
+*.suo
+*.user
+*.db
+*.opendb
+.ipch/
+
+# JUCE (wird nicht eingecheckt, siehe scripts/setup-juce.ps1)
+JUCE/
+
+# Plugin-Binaries
+*.vst3/
+*.dll
+*.exe
+*.pdb
+*.ilk
+SummitTLA100A_artefacts/
+
+# OS
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+*.log
